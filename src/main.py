@@ -7,6 +7,8 @@ import datetime
 
 load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
+channel_origin_id = int(os.getenv('CHANNEL_ORIGIN_ID'))
+channel_destination_id = int(os.getenv('CHANNEL_DESTINATION_ID'))
 
 handler = logging.FileHandler(filename='discord.log', encoding='utf-8', mode='w')
 
@@ -20,8 +22,8 @@ bot = commands.Bot(command_prefix='!', intents=intents)
 # Sends messages from one channel to another every 3 days by reading the history (loops every hour)
 @tasks.loop(hours = 1)
 async def archive_scrims():
-    todays_scrims = bot.get_channel(os.getenv('CHANNEL_ORIGIN_ID'))
-    archive_scrims = bot.get_channel(os.getenv('CHANNEL_DESTINATION_ID'))
+    todays_scrims = bot.get_channel(channel_origin_id)
+    archive_scrims = bot.get_channel(channel_destination_id)
 
     # If channel does not exist, return
     if not todays_scrims or not archive_scrims:
