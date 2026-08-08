@@ -20,7 +20,7 @@ intents.message_content=True
 bot = commands.Bot(command_prefix='!', intents=intents)
 
 # Sends messages from one channel to another every 3 days by reading the history (loops every hour)
-@tasks.loop(hours = 1)
+@tasks.loop(hours = 24)
 async def archive_scrims():
     todays_scrims = bot.get_channel(channel_origin_id)
     archive_scrims = bot.get_channel(channel_destination_id)
