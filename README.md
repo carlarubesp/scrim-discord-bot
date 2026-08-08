@@ -12,7 +12,7 @@ pip install -r requirements.txt
 
 ## How to run
 
-First of all, remember to fill out all the variables on the .env.
+First of all, remember to create a .env file and fill all the variables that are shown on the .env.example file.
 
 Then, to run the python code, simply run the main.py on the terminal:
 
