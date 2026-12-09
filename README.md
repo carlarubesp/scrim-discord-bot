@@ -1,10 +1,10 @@
-# PCS Discord Bot
+# Scrim Discord Bot
 
-[![CI](https://github.com/carlarubesp/PCS-discord-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/carlarubesp/PCS-discord-bot/actions/workflows/ci.yml)
+[![CI](https://github.com/carlarubesp/scrim-discord-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/carlarubesp/scrim-discord-bot/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![discord.py](https://img.shields.io/badge/discord.py-2.x-5865F2)
 
-A small Discord bot I built for my esports team to stop scrims from getting lost in the chat. It schedules scrims, pings the people who said they're playing, keeps a win/loss record against every team, and keeps the scrims channel clean by archiving old posts.
+A small Discord bot I built for the esports team I played with to stop scrims from getting lost in the chat. It schedules scrims, pings the people who said they're playing, keeps a win/loss record against every team, and keeps the scrims channel clean by archiving old posts.
 
 ## Features
 
@@ -37,8 +37,8 @@ python src/main.py
 Or with Docker:
 
 ```bash
-docker build -t pcs-bot .
-docker run --env-file .env -v pcs-data:/app/data pcs-bot
+docker build -t scrim-bot .
+docker run --env-file .env -v scrim-data:/app/data scrim-bot
 ```
 
 ## Configuration
@@ -52,7 +52,7 @@ docker run --env-file .env -v pcs-data:/app/data pcs-bot
 | `ARCHIVE_AFTER_DAYS` | `3` | Age at which posts are archived |
 | `REMINDER_MINUTES` | `30` | How long before a scrim the reminder is sent |
 | `TIMEZONE` | `Europe/Madrid` | Timezone used to read `/scrim` dates |
-| `DATABASE_PATH` | `data/pcs.db` | SQLite file for scrims and results |
+| `DATABASE_PATH` | `data/scrims.db` | SQLite file for scrims and results |
 
 ## Project structure
 

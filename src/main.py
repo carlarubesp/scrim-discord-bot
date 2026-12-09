@@ -9,7 +9,7 @@ from db import Database
 EXTENSIONS = ("cogs.archive", "cogs.scrims")
 
 
-class PCSBot(commands.Bot):
+class ScrimBot(commands.Bot):
     def __init__(self, config):
         intents = discord.Intents.default()
         intents.message_content = True
@@ -37,7 +37,7 @@ class PCSBot(commands.Bot):
 def main():
     config = load_config()
     handler = logging.FileHandler(filename="discord.log", encoding="utf-8", mode="w")
-    bot = PCSBot(config)
+    bot = ScrimBot(config)
     bot.run(config.token, log_handler=handler, log_level=logging.INFO, root_logger=True)
 
 

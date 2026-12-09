@@ -35,5 +35,5 @@ def load_config() -> Config:
         archive_after_days=int(os.getenv("ARCHIVE_AFTER_DAYS", "3")),
         reminder_minutes=int(os.getenv("REMINDER_MINUTES", "30")),
         timezone=ZoneInfo(os.getenv("TIMEZONE", "Europe/Madrid")),
-        database_path=os.getenv("DATABASE_PATH", "data/pcs.db"),
+        database_path=os.getenv("DATABASE_PATH", "data/scrims.db"),
     )
