@@ -1,0 +1,6 @@
+.env
+.git
+data/
+discord.log
+__pycache__/
+tests/
